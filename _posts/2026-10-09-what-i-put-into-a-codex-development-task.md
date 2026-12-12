@@ -10,7 +10,7 @@ background: '/img/posts/what-i-put-into-a-codex-development-task/task-contract.p
 
 This post is part of my [TaskHub series](https://github.com/sagivba/sagiv-barhoom.me/blob/gh-pages/_posts/2026-09-30-taskhub-lab.md). In the [previous post](https://github.com/sagivba/sagiv-barhoom.me/blob/gh-pages/_posts/2026-10-09-specification-to-verified-oracle-implementation.md), I described how I move from a system specification to a verified Oracle implementation with Codex. Here I focus on how I structure one development task before handing it to Codex.
 
-I will use **Task 50 — Tasks / Subtasks API** as a running example. It covers creating, updating, and soft-deleting tasks and subtasks, including hierarchy rules, ownership checks, and task status behavior.
+I will use **Task 50 - Tasks / Subtasks API** as a running example. It covers creating, updating, and soft-deleting tasks and subtasks, including hierarchy rules, ownership checks, and task status behavior.
 
 ## Why I Give Codex a Structured Task
 
@@ -24,7 +24,7 @@ I usually divide each task into eight sections. Their size varies with the work 
 
 ![Eight parts of a Codex task, grouped into requested change, boundaries, and proof](/img/posts/what-i-put-into-a-codex-development-task/task-contract.png)
 
-## Objective — What I Want to Achieve
+## Objective - What I Want to Achieve
 
 ### The principle
 
@@ -34,7 +34,7 @@ The objective is one clear statement of the result I want. It provides direction
 
 Implement task and subtask operations in the existing application API.
 
-## Context — What Already Exists
+## Context - What Already Exists
 
 ### The principle
 
@@ -49,7 +49,7 @@ The task depends on established parts of TaskHub:
 - The **read views** and existing API conventions.
 - The behavior already implemented and validated in previous tasks.
 
-## Scope — What Belongs to This Task
+## Scope - What Belongs to This Task
 
 ### The principle
 
@@ -59,11 +59,11 @@ The scope lists the operations and behavior I want to change now. Related ideas 
 
 The relevant public operations are:
 
-- `CREATE_TASK` — create a task or subtask.
-- `UPDATE_TASK` — update properties, state, or parent relationship.
-- `DELETE_TASK` — soft-delete a task and its subtree.
+- `CREATE_TASK` - create a task or subtask.
+- `UPDATE_TASK` - update properties, state, or parent relationship.
+- `DELETE_TASK` - soft-delete a task and its subtree.
 
-## Constraints — What Must Remain True
+## Constraints - What Must Remain True
 
 ### The principle
 
@@ -78,7 +78,7 @@ Constraints define rules that the implementation must satisfy. A function that a
 - Ownership must be enforced without exposing another user's data.
 - The **caller controls the transaction**; the API must not commit on its behalf.
 
-## Acceptance Criteria — What Counts as Success
+## Acceptance Criteria - What Counts as Success
 
 ### The principle
 
@@ -92,7 +92,7 @@ Acceptance Criteria state what must be true before I can consider the implementa
 - Ownership and non-disclosure rules hold.
 - Existing public APIs remain compatible and runtime grants stay restricted.
 
-## Tests — How I Check the Implementation
+## Tests - How I Check the Implementation
 
 ### The principle
 
@@ -105,7 +105,7 @@ Tests are part of the task, not something I invent after the code has been writt
 - **Security tests:** verify ownership enforcement and non-disclosure.
 - **Regression tests:** confirm earlier API behavior still works.
 
-## Do Not Change — What Codex Must Preserve
+## Do Not Change - What Codex Must Preserve
 
 ### The principle
 
@@ -121,7 +121,7 @@ This section protects decisions already made. It is different from behavioral co
 
 Some of these rules are specific to my lab. They are not universal Oracle development rules.
 
-## Evidence — What I Want to Inspect
+## Evidence - What I Want to Inspect
 
 ### The principle
 
@@ -153,7 +153,7 @@ A small example shows the relationship. The diagram describes an illustrative ve
 
 ![Constraint for three hierarchy levels leads to a fourth-level test and expected rejection evidence](/img/posts/what-i-put-into-a-codex-development-task/constraint-test-evidence-v2.png)
 
-## Definition of Done — When I Close the Task
+## Definition of Done - When I Close the Task
 
 For me, a task is not done when the source files exist. Three conditions must come together: the change is implemented, the required checks pass, and the evidence is available for review.
 
